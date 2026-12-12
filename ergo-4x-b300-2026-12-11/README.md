@@ -36,6 +36,32 @@ The tests, all on 11 December 2026 (UTC):
 Figures for the vendor's MXFP4 build on the same node (40 people, its tokens a second) are our estimates, marked
 "estimate" wherever they appear. The vendor's build is public, so anyone can run it and benchmark it.
 
+## Speed per person, at stock's limit and beyond
+
+Tokens a second for each person with everyone generating at once, on the same node of 4 GPUs.
+
+![Speed per person, at stock's limit and beyond](charts/speed-per-person.png)
+
+**262,144 tokens per person**
+
+| People at once | Ours | Stock MXFP4 (8-bit cache) |
+|---|---|---|
+| 40, stock's limit | 16.3 to 19.7 tokens/s per person (estimate) | 14.2 to 17.0 tokens/s per person (estimate) |
+| 100 | 11.4 tokens/s per person, 1,142 in all (measured) | does not fit |
+| 126 | 10.7 tokens/s per person, 1,300 in all (measured) | does not fit |
+
+**About a million tokens per person**
+
+| People at once | Ours | Stock MXFP4 (8-bit cache) |
+|---|---|---|
+| 10, stock's limit | 29.3 to 30.6 tokens/s per person (estimate) | 24.3 to 25.4 tokens/s per person (estimate) |
+| 25 | 15.5 to 16.1 tokens/s per person, 388 to 402 in all (measured) | does not fit |
+
+The measured rows are served runs (runs 11, 2, 14 and 9: `phases.fill-262k.stored` and `phases.fill-1m.stored` in
+`evidence-package/results/run-NN.json`). The rows at stock's limit are estimates for both builds, from decode timings
+measured for both on the same GPU type: no run was made at 40 or 10 people, and no stock run was made on this node.
+At equal people ours is 1.15 to 1.21 times faster for each person.
+
 ## Power, temperature and energy
 
 Read from the GPU telemetry of each run (`evidence-package/telemetry/runs/run-NN/gpu-telemetry.csv.gz`: each of the
@@ -76,7 +102,7 @@ million. The single-user runs have no such pass.
 
 Output tokens per kWh of GPU energy with every user generating at once, on the same node of 4 GPUs.
 
-![Output tokens per kWh of GPU energy: ours measured against the stock estimates](energy/tokens-per-kwh-comparison.png)
+![Output tokens per kWh of GPU energy: ours measured against the stock estimates](charts/tokens-per-kwh.png)
 
 | Contexts | Ours, measured | Stock MXFP4, 8-bit cache, estimate | Stock MXFP4, 16-bit cache, estimate |
 |---|---|---|---|
@@ -102,7 +128,7 @@ node. The vendor's build is public, so anyone can run it and measure it.
 |---|---|
 | [`one-page/`](one-page/) | The results on one page: `onepager.pdf` and the same page as a picture, `onepager.png`. |
 | [`video/`](video/) | `ergo-demo-60s.mp4`: the results in 60 seconds, with the recorded 100-person and 25-person runs shown sped up. |
-| [`energy/`](energy/) | `tokens-per-kwh-comparison.png`: the chart of output tokens per kWh, ours measured against the stock estimates. |
+| [`charts/`](charts/) | `speed-per-person.png` and `tokens-per-kwh.png`: the two comparison charts, ours against the stock estimates. |
 | [`evidence-package/`](evidence-package/) | The data behind every figure. Its own `README.md` lists each claim with the file and field that proves it. |
 
 Inside `evidence-package/`:
