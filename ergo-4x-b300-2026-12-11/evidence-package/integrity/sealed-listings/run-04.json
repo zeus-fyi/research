@@ -1,0 +1,104 @@
+{
+ "run": "run-04",
+ "listing_sha256": "4cbd62b1a3960146f73894b1d9bdba0ab4222f050756b00ff2d243b5e107c09b",
+ "files_in_listing": 16,
+ "note": "names are given only for files that are in this package; the listing's SHA-256 covers the original names, which are withheld",
+ "files": [
+  {
+   "index": 1,
+   "bytes": 8839,
+   "sha256": "d488fdafdaf1b840ddc13a0b74ed83ea9bfddb6b5dcc0063abdf3834aab35ce0",
+   "name": "file-01"
+  },
+  {
+   "index": 2,
+   "bytes": 3355637,
+   "sha256": "2297c7bc2739a261426e4f98f1166c5e8b3d762f84763227dd683c009d7421ba",
+   "name": "file-02"
+  },
+  {
+   "index": 3,
+   "bytes": 896985,
+   "sha256": "435fc5473a0b07a97179b38999669b25b8947245beef9c823e281134cb44fb60",
+   "name": "file-03"
+  },
+  {
+   "index": 4,
+   "bytes": 131097,
+   "sha256": "fa6c68a15450b419477c4053660f22ced8e001846f377fa9b547c908ea3f714b",
+   "name": "file-04"
+  },
+  {
+   "index": 5,
+   "bytes": 102,
+   "sha256": "80470f3557ab32efb504456fae6640e5055d34f0cb910f35a8c1abda659afa67",
+   "name": "file-05"
+  },
+  {
+   "index": 6,
+   "bytes": 596912,
+   "sha256": "d21c55f2ae1d0d3fe9eae5459608475892d93a4019702cbb581bf0bf4d52298d",
+   "name": "file-06"
+  },
+  {
+   "index": 7,
+   "bytes": 123850,
+   "sha256": "62f2407e9c592a74bca7b04675ec063fc2136d7085168fc0b1f7c35a126ac7c2",
+   "name": "file-07"
+  },
+  {
+   "index": 8,
+   "bytes": 1111,
+   "sha256": "c4fdd32ac877b26ad57ac668e941c0d043ac0ade2484b25edded63273ec8dd4d",
+   "name": "file-08"
+  },
+  {
+   "index": 9,
+   "bytes": 253882,
+   "sha256": "52a66ea2af6b3d6aced2f000b391c5fd1278ac0969d29c38d01f8616d59691e3",
+   "name": "file-09"
+  },
+  {
+   "index": 10,
+   "bytes": 370918,
+   "sha256": "f507f3576e3a57b795fa937cbf119c038bed15ee9bc4ca697a0b36d1d8e0f5bf",
+   "name": "file-10"
+  },
+  {
+   "index": 11,
+   "bytes": 10291,
+   "sha256": "85d8d3f86615e36685fbc1c1fec90c432fd044ef12d58a0d523efd812d239179",
+   "name": "file-11"
+  },
+  {
+   "index": 12,
+   "bytes": 3121806,
+   "sha256": "6a666233c28dfa2562ef76e934209444590156518aa498d0ef91c903dbbe6215",
+   "name": "file-12"
+  },
+  {
+   "index": 13,
+   "bytes": 2623,
+   "sha256": "4a0a908400280d96b6d35be54a3a772e80dfb8ca1d3db287a11bc377ab378d54",
+   "name": "file-13"
+  },
+  {
+   "index": 14,
+   "bytes": 21761,
+   "sha256": "f1ccd7d6c7e7d87d3b2605579e67b322f524fdfc9758a7774961394e10e685bd",
+   "name": "file-14"
+  },
+  {
+   "index": 15,
+   "bytes": 7308,
+   "sha256": "0499c340d5733d8385b9744fb0295de51f053d3b1e3a89fa93962543df21d751",
+   "name": "file-15"
+  },
+  {
+   "index": 16,
+   "bytes": 417437,
+   "sha256": "790d1775193efd99cde295ecadd7bb6eb721cc3ed597ff434c7d6754e738f87c",
+   "name": "file-16"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "run": "run-08",
+ "listing_sha256": "0274d751636615b01ee6ab5596f85a2721dc7a5eae30d107ff1f34940ffd2f99",
+ "files_in_listing": 5,
+ "note": "names are given only for files that are in this package; the listing's SHA-256 covers the original names, which are withheld",
+ "files": [
+  {
+   "index": 1,
+   "bytes": 33060,
+   "sha256": "05ec36d4ebf322b07a9eb7a7701b344f12729950cd819a30044cc9292d3d204c",
+   "name": "file-01"
+  },
+  {
+   "index": 2,
+   "bytes": 7574,
+   "sha256": "ff20f593e3b079b4a147240710ecc6d6ee59754485b46d002b192ca69d98d7aa",
+   "name": "file-02"
+  },
+  {
+   "index": 3,
+   "bytes": 1730,
+   "sha256": "00a165c9847e3b1f0ef2657c061496492b4875548b157c7e075a49b0303612b2",
+   "name": "file-03"
+  },
+  {
+   "index": 4,
+   "bytes": 1111,
+   "sha256": "c4fdd32ac877b26ad57ac668e941c0d043ac0ade2484b25edded63273ec8dd4d",
+   "name": "file-04"
+  },
+  {
+   "index": 5,
+   "bytes": 5542,
+   "sha256": "b13a5729160714b5e51667046ca8f9e288b64f44a27e8abab17d3de0c15dd40c",
+   "name": "file-05"
+  }
+ ]
+}

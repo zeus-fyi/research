@@ -1,0 +1,103 @@
+{
+ "run": "run-05",
+ "what": "one user, prefix cache off: 16-prompt panel twice, long prompts",
+ "summary_state": "final",
+ "checkpoint_bytes": 513326126104,
+ "sampler_errors": 0,
+ "request_statuses": {
+  "ok": 34
+ },
+ "start": {
+  "clock_utc": "2026-12-11T19:54:10.563Z",
+  "clock_monotonic_s": 325515.675972282,
+  "ready": true,
+  "ready_s": 440.0354968039901,
+  "gpus": 4,
+  "gpu_model": "B300",
+  "engine_exit_codes": [
+   0
+  ],
+  "fatal_log_markers_found": 0,
+  "prefix_cache": "disabled",
+  "gpu_memory_used_mib_at_ready": {
+   "0": 267280,
+   "1": 267260,
+   "2": 267308,
+   "3": 267310
+  }
+ },
+ "phases": {
+  "panel-first-pass": {
+   "made": true,
+   "max_new_tokens": 128,
+   "phase": "panel-first-pass",
+   "planned": 16,
+   "sent": 16,
+   "statuses": {
+    "ok": 16
+   }
+  },
+  "panel-second-pass": {
+   "made": true,
+   "max_new_tokens": 128,
+   "phase": "panel-second-pass",
+   "planned": 16,
+   "repeatability": {
+    "change_rate": 0.0,
+    "changes": 0,
+    "compared_positions": 2008,
+    "parity": {
+     "comparable": 16,
+     "divergent": 0,
+     "token_exact": 16
+    },
+    "prompts": 16,
+    "same_token_logprob_delta_max": 0.0,
+    "same_token_logprob_delta_mean": 0.0,
+    "same_token_positions": 2008
+   },
+   "sent": 16,
+   "statuses": {
+    "ok": 16
+   }
+  },
+  "long-prompt": {
+   "made": true,
+   "max_new_tokens": 256,
+   "phase": "long-prompt",
+   "records": [
+    {
+     "context_tokens": 262144,
+     "ended": "answered",
+     "max_new_tokens": 256,
+     "output_tokens": 256,
+     "output_tokens_per_s": 71.85054523353901,
+     "prefill_tokens_per_s": 5602.034786515395,
+     "prompt_tokens": 261650,
+     "sized_prompt_tokens": 261597,
+     "status": "ok",
+     "target_prompt_tokens": 261632,
+     "total_s": 50.25527696200879,
+     "ttft_s": 46.70624335104367
+    },
+    {
+     "context_tokens": 1048576,
+     "ended": "answered",
+     "max_new_tokens": 256,
+     "output_tokens": 256,
+     "output_tokens_per_s": 68.03777321077179,
+     "prefill_tokens_per_s": 4768.617886289929,
+     "prompt_tokens": 1048071,
+     "sized_prompt_tokens": 1048017,
+     "status": "ok",
+     "target_prompt_tokens": 1048064,
+     "total_s": 223.53298473200994,
+     "ttft_s": 219.78506665700115
+    }
+   ],
+   "statuses": {
+    "ok": 2
+   }
+  }
+ }
+}

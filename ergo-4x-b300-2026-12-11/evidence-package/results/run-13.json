@@ -1,0 +1,65 @@
+{
+ "run": "run-13",
+ "what": "engine of run 12 reused without reloading; one long prompt sent twice",
+ "summary_state": "final",
+ "checkpoint_bytes": 513326126104,
+ "sampler_errors": 0,
+ "request_statuses": {
+  "ok": 2
+ },
+ "start": {
+  "clock_utc": "2026-12-11T22:24:20.556Z",
+  "clock_monotonic_s": 334525.669435503,
+  "ready": true,
+  "ready_s": 0.0,
+  "gpus": 4,
+  "gpu_model": "B300",
+  "engine_exit_codes": [
+   "not known"
+  ],
+  "fatal_log_markers_found": 0,
+  "prefix_cache": "enabled",
+  "engine": "reused: the engine was started by run-12 and not reloaded"
+ },
+ "phases": {
+  "repeat-prompt-262k": {
+   "cold": {
+    "cached_prompt_tokens": 0,
+    "ended": "answered",
+    "output_tokens": 256,
+    "prefill_s": 46.28855593595654,
+    "prompt_tokens": 261650,
+    "status": "ok",
+    "total_s": 50.29160736402264,
+    "ttft_s": 46.850387088023126
+   },
+   "context_tokens": 262144,
+   "made": true,
+   "max_new_tokens": 256,
+   "outputs": {
+    "cold_output_tokens": 256,
+    "compared_positions": 256,
+    "equal_positions": 60,
+    "first_difference_position": 54,
+    "outputs_equal": false,
+    "repeat_output_tokens": 256
+   },
+   "phase": "repeat-prompt-262k",
+   "repeat": {
+    "cached_prompt_tokens": 261632,
+    "ended": "answered",
+    "output_tokens": 256,
+    "prefill_s": 0.13370213098824024,
+    "prompt_tokens": 261650,
+    "status": "ok",
+    "total_s": 4.140371209010482,
+    "ttft_s": 0.699151854030788
+   },
+   "sized_prompt_tokens": 261597,
+   "statuses": {
+    "ok": 2
+   },
+   "target_prompt_tokens": 261632
+  }
+ }
+}

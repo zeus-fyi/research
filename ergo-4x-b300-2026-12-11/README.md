@@ -42,8 +42,25 @@ Figures for the vendor's MXFP4 build on the same node (40 people, its tokens a s
 |---|---|
 | [`one-page/`](one-page/) | The results on one page: `onepager.pdf` and the same page as a picture, `onepager.png`. |
 | [`video/`](video/) | `ergo-demo-60s.mp4`: the results in 60 seconds, with the recorded 100-person and 25-person runs shown sped up. |
+| [`evidence-package/`](evidence-package/) | The data behind every figure. Its own `README.md` lists each claim with the file and field that proves it. |
+
+Inside `evidence-package/`:
+
+| Folder | What it holds |
+|---|---|
+| `results/` | One file a run with its measured results, one table of all runs, and the model's sizes. |
+| `telemetry/` | The GPUs once a second (use, memory, power, temperature), the host, and the engine's own counters, for the whole day and per run. `DATA-DICTIONARY.md` explains each column. |
+| `hardware/` | The node: GPUs, CPU, memory, operating system, engine version, rental price and hours. |
+| `integrity/` | SHA-256 fingerprints: of every file in the package, of each run's sealed records, and of the 75 files of the served model. |
+
+## How to check a figure
+
+1. Find the figure in the table of claims in `evidence-package/README.md`; it names a file and a field.
+2. Open that file and read the field, or recompute the figure from the telemetry as that README describes.
+3. Check that the files are the published ones: `cd evidence-package && shasum -a 256 -c integrity/SHA256SUMS`.
 
 ## What is not here
 
 How the technology works, the model's files, the engine's settings and logs, and the prompts and the model's
-answers.
+answers. The package gives fingerprints for the model's files and for each run's sealed records, so they can be
+checked later against the originals.

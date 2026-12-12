@@ -1,0 +1,104 @@
+{
+ "run": "run-11",
+ "listing_sha256": "d0666855341367e5813cf80efd36038223ddcdf21bad07beb596d6ccbca7e75f",
+ "files_in_listing": 16,
+ "note": "names are given only for files that are in this package; the listing's SHA-256 covers the original names, which are withheld",
+ "files": [
+  {
+   "index": 1,
+   "bytes": 8840,
+   "sha256": "f3fbf8972a3e8f022cd9c138bf40500522d8511b9522d962e025e0dde7da7b35",
+   "name": "file-01"
+  },
+  {
+   "index": 2,
+   "bytes": 3433918,
+   "sha256": "f0a21cdb22fa19e45e971f45f8a0ec0377ebbb2df551f008eccfd580b5c18c0b",
+   "name": "engine-metrics.jsonl"
+  },
+  {
+   "index": 3,
+   "bytes": 1018496,
+   "sha256": "03b59312cc73dea0b6c5be37cac35af7e1c688a429df107b65aa26782baff28d",
+   "name": "file-03"
+  },
+  {
+   "index": 4,
+   "bytes": 131090,
+   "sha256": "e418c535381a2f1ce88fe484ab70f144c2baa55b25c66e44bd702b481d4065e0",
+   "name": "fill262k-cold-series.csv"
+  },
+  {
+   "index": 5,
+   "bytes": 845,
+   "sha256": "ce06846f3e9504583674ede1d446c3698e0818d218821c16eec2148cf5e3934c",
+   "name": "fill262k-stored-series.csv"
+  },
+  {
+   "index": 6,
+   "bytes": 604078,
+   "sha256": "c98376a0be3da67750b1d3586cbcda91585f72f27846fa979b23823d4a6e125d",
+   "name": "gpu-telemetry.csv"
+  },
+  {
+   "index": 7,
+   "bytes": 125306,
+   "sha256": "5188f65c4bffe80a4f2a0426775bd92a573068920e749049a9f426106d654f2a",
+   "name": "host-telemetry.csv"
+  },
+  {
+   "index": 8,
+   "bytes": 1110,
+   "sha256": "801e1ec45b9bb5ee90ca68ba8ac069c82ddf3c8405dc481ee7769d67dff6533f",
+   "name": "file-08"
+  },
+  {
+   "index": 9,
+   "bytes": 754999,
+   "sha256": "c9811da15829e6cfb23259714d007848a3ff0be35942c64a9317063a49a94f35",
+   "name": "file-09"
+  },
+  {
+   "index": 10,
+   "bytes": 396149,
+   "sha256": "600dc54d56d237f2dffa2bc566c2060f36d37f15b6f07fa334a823e92807a273",
+   "name": "file-10"
+  },
+  {
+   "index": 11,
+   "bytes": 10419,
+   "sha256": "26aa1beb658bdd544209e23eebe163da81abf45ff0d5f0a22c1fd33d59611e06",
+   "name": "file-11"
+  },
+  {
+   "index": 12,
+   "bytes": 5120673,
+   "sha256": "55eebd101276ae06329c9e6f34c4cc014e0851266b8722b8c35deb7fdb900589",
+   "name": "file-12"
+  },
+  {
+   "index": 13,
+   "bytes": 2623,
+   "sha256": "cf03fe5fc929d618fcb69380d120869505b9fcbf11b5b19e033199187beeb5dd",
+   "name": "file-13"
+  },
+  {
+   "index": 14,
+   "bytes": 21761,
+   "sha256": "6573f545a50fb216864bb135b656acb1510b66d80dd3735d8c504b99e2989784",
+   "name": "file-14"
+  },
+  {
+   "index": 15,
+   "bytes": 7307,
+   "sha256": "d705951364184e5996b354e5f658432913fcb6502caed9acd17f2714194a2dca",
+   "name": "file-15"
+  },
+  {
+   "index": 16,
+   "bytes": 1330105,
+   "sha256": "7da73014c3782ed450f9a0cb43a62689c8ee678ec64c71eb025775cf9461c456",
+   "name": "file-16"
+  }
+ ]
+}

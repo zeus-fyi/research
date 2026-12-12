@@ -1,0 +1,17 @@
+{
+ "what": "sizes and accuracy of the weights, measured when the weights were converted (not in the run data)",
+ "our_weights_bytes": 513326126104,
+ "our_weight_files": 65,
+ "our_bits_per_weight": 3.4172232948,
+ "our_error_percent": 11.95144571,
+ "vendor_mxfp4_bytes": 625993710592,
+ "vendor_bits_per_weight": 4.25,
+ "vendor_error_percent": 11.95170485,
+ "error_basis": "relative error of the weights against the original 16-bit weights, same measure for both",
+ "model_config": {
+  "global_attention_layers": 16,
+  "kv_heads": 8,
+  "head_dim": 128
+ },
+ "conversation_memory_bits_per_number": 4.0
+}
