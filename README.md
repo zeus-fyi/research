@@ -37,7 +37,11 @@ generating, ours produces 1.13 million output tokens per kWh of GPU energy again
 | 262,144 tokens each | 1.13 M tokens per kWh (100 people) | 0.56 M to 0.67 M (40 people) | 0.41 M to 0.47 M (20 people) |
 | About a million tokens each | 0.40 M tokens per kWh (25 people) | 0.25 M to 0.26 M (10 people) | 0.17 M (5 people) |
 
-Energy for a million output tokens (lower is better):
+### Energy for a million output tokens
+
+![GPU energy for a million output tokens: ours measured against the stock estimates](ergo-4x-b300-2026-12-11/charts/energy-per-million-tokens.png)
+
+Lower is better:
 
 | Contexts | Ours, measured | Stock MXFP4, 8-bit cache, estimate | Stock MXFP4, 16-bit cache, estimate |
 |---|---|---|---|
@@ -50,6 +54,30 @@ Ours against stock, in tokens per kWh:
 |---|---|---|
 | 262,144 tokens each | 1.68x to 2.01x | 2.40x to 2.78x |
 | About a million tokens each | 1.52x to 1.58x | 2.30x to 2.33x |
+
+### Power, temperature and energy of each run
+
+All measured, from the GPU readings taken once a second and the engine's token counters.
+
+![Power, temperature and energy of each run](ergo-4x-b300-2026-12-11/charts/power-temperature-energy-by-run.png)
+
+| Run | Length | Temp max | 4-GPU power, mean | 4-GPU power, peak | GPU energy | Mean GPU use | Tokens per kWh, whole run | Output tokens per kWh, everyone generating |
+|---|---|---|---|---|---|---|---|---|
+| 11: 100 people, own prompts | 73.0 min | 82 °C | 3,623 W | 4,097 W | 4.41 kWh | 85 % | 5.97 M | 1.13 M (100 people) |
+| 2: 126 people, then 32 at a million | 46.2 min | 82 °C | 3,188 W | 4,122 W | 2.46 kWh | 82 % | 3.47 M | 1.27 M (126 people) |
+| 12: one person, panel, long prompts | 30.2 min | 81 °C | 3,090 W | 4,124 W | 1.56 kWh | 79 % | 4.43 M | not measured in this run |
+| 14: 25 people at a million, own copies | 15.3 min | 81 °C | 2,384 W | 4,124 W | 0.61 kWh | 58 % | 3.45 M | 0.40 M (25 people) |
+| 9: 25 people at a million, shared | 14.4 min | 81 °C | 2,451 W | 4,104 W | 0.59 kWh | 62 % | 3.58 M | 0.49 M (25 people) |
+| 5: one person, prefix cache off | 13.8 min | 79 °C | 2,218 W | 4,084 W | 0.51 kWh | 60 % | 3.12 M | not measured in this run |
+| 10: 100 people, shared document | 8.8 min | 77 °C | 1,623 W | 4,052 W | 0.24 kWh | 43 % | 2.23 M | 1.42 M (100 people) |
+| 13: engine reused | 0.9 min | 78 °C | 3,533 W | 4,054 W | 0.05 kWh | 91 % | 4.78 M | not measured in this run |
+
+- Energy: 10.43 kWh of GPU energy across the 8 counted runs.
+- Tokens per kWh: with 100 people generating at once, 1,126,112 output tokens per kWh of GPU energy (run 11). Over that whole run, model loading included, 5,965,980 tokens processed per kWh.
+- Temperature: never above 82 °C on any GPU in any run.
+- Power: each GPU peaked at about 1,070 W; the four together at about 4,120 W.
+- GPU memory: up to 270,782 MiB used of 275,040 MiB per GPU.
+- Host CPU: about 3 % busy on average in every run; the load is on the GPUs.
 
 ### What is measured and what is estimated
 

@@ -67,6 +67,8 @@ At equal people ours is 1.15 to 1.21 times faster for each person.
 Read from the GPU telemetry of each run (`evidence-package/telemetry/runs/run-NN/gpu-telemetry.csv.gz`: each of the
 4 GPUs once a second).
 
+![Power, temperature and energy of each run](charts/power-temperature-energy-by-run.png)
+
 | Run | Length | Temp max | 4-GPU power, mean | 4-GPU power, peak | GPU energy | Mean GPU use | Tokens per kWh, whole run | Output tokens per kWh, everyone generating |
 |---|---|---|---|---|---|---|---|---|
 | 11: 100 people, own prompts | 73.0 min | 82 °C | 3,623 W | 4,097 W | 4.41 kWh | 85 % | 5.97 M | 1.13 M (100 people) |
@@ -112,6 +114,8 @@ Output tokens per kWh of GPU energy with every user generating at once, on the s
 
 The same comparison as energy for a million output tokens (lower is better):
 
+![GPU energy for a million output tokens: ours measured against the stock estimates](charts/energy-per-million-tokens.png)
+
 | Contexts | Ours, measured | Stock MXFP4, 8-bit cache, estimate | Stock MXFP4, 16-bit cache, estimate |
 |---|---|---|---|
 | 262,144 tokens each | 0.89 kWh (100 people) | 1.49 to 1.79 kWh (40 people) | 2.13 to 2.47 kWh (20 people) |
@@ -128,7 +132,7 @@ node. The vendor's build is public, so anyone can run it and measure it.
 |---|---|
 | [`one-page/`](one-page/) | The results on one page: `onepager.pdf` and the same page as a picture, `onepager.png`. |
 | [`video/`](video/) | `ergo-demo-60s.mp4`: the results in 60 seconds, with the recorded 100-person and 25-person runs shown sped up. |
-| [`charts/`](charts/) | `speed-per-person.png` and `tokens-per-kwh.png`: the two comparison charts, ours against the stock estimates. |
+| [`charts/`](charts/) | `speed-per-person.png`, `tokens-per-kwh.png` and `energy-per-million-tokens.png`: the comparison charts, ours against the stock estimates. `power-temperature-energy-by-run.png`: each run's measured power, temperature and energy. |
 | [`evidence-package/`](evidence-package/) | The data behind every figure. Its own `README.md` lists each claim with the file and field that proves it. |
 
 Inside `evidence-package/`:
