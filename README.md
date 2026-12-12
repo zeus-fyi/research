@@ -9,24 +9,24 @@ This repository holds proprietary run data, published for public inspection as p
 same node.** At the 40 people stock can hold, ours is 1.15 to 1.16 times faster for each person. With everyone
 generating, ours produces 1.13 million output tokens per kWh of GPU energy against 0.56 to 0.67 million for stock.
 
-### Speed per person, at stock's limit and beyond
+### At a glance: people, speed and time to first token
 
-![Speed per person, at stock's limit and beyond](ergo-4x-b300-2026-12-11/charts/speed-per-person.png)
+![Speed and time to first token, at stock's limit and beyond](ergo-4x-b300-2026-12-11/charts/speed-per-person.png)
 
-**262,144 tokens per person**
+| Context each | People at once | Ours: tokens/s per person | Ours: first token for 95 % of people | Ours: pushed out of memory | Stock MXFP4, 8-bit cache: tokens/s per person |
+|---|---|---|---|---|---|
+| 262,144 tokens | 40, stock's limit | 16.3 to 19.7 (estimate) | not measured | not measured | 14.2 to 17.0 (estimate) |
+| 262,144 tokens | 100, one shared document | 12.8 | 10.4 s | 0 | does not fit |
+| 262,144 tokens | 100, each a different prompt | 11.4 | 57.6 min, all 100 new prompts sent at once | 0 | does not fit |
+| 262,144 tokens | 126, one shared document | 10.7 | 13.1 s | 0 | does not fit |
+| About a million tokens | 10, stock's limit | 29.3 to 30.6 (estimate) | not measured | not measured | 24.3 to 25.4 (estimate) |
+| About a million tokens | 25, one shared document | 15.5 to 16.1 | 13.6 s to 14.6 s | 0 | does not fit |
 
-| People at once | Ours | Stock MXFP4 (8-bit cache) |
-|---|---|---|
-| 40, stock's limit | 16.3 to 19.7 tokens/s per person (estimate) | 14.2 to 17.0 tokens/s per person (estimate) |
-| 100 | 11.4 tokens/s per person, 1,142 in all (measured) | does not fit |
-| 126 | 10.7 tokens/s per person, 1,300 in all (measured) | does not fit |
-
-**About a million tokens per person**
-
-| People at once | Ours | Stock MXFP4 (8-bit cache) |
-|---|---|---|
-| 10, stock's limit | 29.3 to 30.6 tokens/s per person (estimate) | 24.3 to 25.4 tokens/s per person (estimate) |
-| 25 | 15.5 to 16.1 tokens/s per person, 388 to 402 in all (measured) | does not fit |
+Rows without "estimate" are measured served runs. At equal people ours is 1.15 to 1.21 times faster for each person.
+A new 262,144-token prompt arriving alone reaches its first token in 39.4 s with 100 contexts already loaded, and a
+context already in memory answers in 0.7 s (2.4 s at a million tokens). Prompt lengths as the engine counted them:
+257,176 to 260,368 tokens (different prompts), 228,022 to 260,336 (shared document) and 1,040,593 to
+1,046,946 (about a million). No time to first token was measured or estimated for stock.
 
 ### Output tokens per kWh
 

@@ -36,31 +36,34 @@ The tests, all on 11 December 2026 (UTC):
 Figures for the vendor's MXFP4 build on the same node (40 people, its tokens a second) are our estimates, marked
 "estimate" wherever they appear. The vendor's build is public, so anyone can run it and benchmark it.
 
-## Speed per person, at stock's limit and beyond
+## People, speed and time to first token
 
-Tokens a second for each person with everyone generating at once, on the same node of 4 GPUs.
+Tokens a second for each person with everyone generating at once, and the time to the first token, on the same node
+of 4 GPUs.
 
-![Speed per person, at stock's limit and beyond](charts/speed-per-person.png)
+![Speed and time to first token, at stock's limit and beyond](charts/speed-per-person.png)
 
-**262,144 tokens per person**
+| Context each | People at once | Ours: tokens/s per person | Ours: first token for 95 % of people | Ours: pushed out of memory | Stock MXFP4, 8-bit cache: tokens/s per person |
+|---|---|---|---|---|---|
+| 262,144 tokens | 40, stock's limit | 16.3 to 19.7 (estimate) | not measured | not measured | 14.2 to 17.0 (estimate) |
+| 262,144 tokens | 100, one shared document | 12.8 | 10.4 s | 0 | does not fit |
+| 262,144 tokens | 100, each a different prompt | 11.4 | 57.6 min, all 100 new prompts sent at once | 0 | does not fit |
+| 262,144 tokens | 126, one shared document | 10.7 | 13.1 s | 0 | does not fit |
+| About a million tokens | 10, stock's limit | 29.3 to 30.6 (estimate) | not measured | not measured | 24.3 to 25.4 (estimate) |
+| About a million tokens | 25, one shared document | 15.5 to 16.1 | 13.6 s to 14.6 s | 0 | does not fit |
 
-| People at once | Ours | Stock MXFP4 (8-bit cache) |
-|---|---|---|
-| 40, stock's limit | 16.3 to 19.7 tokens/s per person (estimate) | 14.2 to 17.0 tokens/s per person (estimate) |
-| 100 | 11.4 tokens/s per person, 1,142 in all (measured) | does not fit |
-| 126 | 10.7 tokens/s per person, 1,300 in all (measured) | does not fit |
+Rows without "estimate" are measured served runs. At equal people ours is 1.15 to 1.21 times faster for each person.
+A new 262,144-token prompt arriving alone reaches its first token in 39.4 s with 100 contexts already loaded, and a
+context already in memory answers in 0.7 s (2.4 s at a million tokens). Prompt lengths as the engine counted them:
+257,176 to 260,368 tokens (different prompts), 228,022 to 260,336 (shared document) and 1,040,593 to
+1,046,946 (about a million). No time to first token was measured or estimated for stock.
 
-**About a million tokens per person**
-
-| People at once | Ours | Stock MXFP4 (8-bit cache) |
-|---|---|---|
-| 10, stock's limit | 29.3 to 30.6 tokens/s per person (estimate) | 24.3 to 25.4 tokens/s per person (estimate) |
-| 25 | 15.5 to 16.1 tokens/s per person, 388 to 402 in all (measured) | does not fit |
-
-The measured rows are served runs (runs 11, 2, 14 and 9: `phases.fill-262k.stored` and `phases.fill-1m.stored` in
-`evidence-package/results/run-NN.json`). The rows at stock's limit are estimates for both builds, from decode timings
-measured for both on the same GPU type: no run was made at 40 or 10 people, and no stock run was made on this node.
-At equal people ours is 1.15 to 1.21 times faster for each person.
+Where to check the measured rows, in `evidence-package/results/run-NN.json` (runs 10, 11, 2, 14 and 9): tokens a
+second for each person is `phases.fill-262k.stored.decode_tokens_per_s_per_user.p50` (`fill-1m` for a million); the
+first token for 95 % of people is `phases.fill-262k.cold.ttft_s.p95`; people pushed out is `preemptions` in the same
+phase; prompt lengths are `user_rows[].prompt_tokens`. The rows at stock's limit are estimates for both builds, from
+decode timings measured for both on the same GPU type: no run was made at 40 or 10 people, and no stock run was made
+on this node.
 
 ## Power, temperature and energy
 
