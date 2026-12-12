@@ -36,6 +36,33 @@ The tests, all on 11 December 2026 (UTC):
 Figures for the vendor's MXFP4 build on the same node (40 people, its tokens a second) are our estimates, marked
 "estimate" wherever they appear. The vendor's build is public, so anyone can run it and benchmark it.
 
+## Power, temperature and energy
+
+Read from the GPU telemetry of each run (`evidence-package/telemetry/runs/run-NN/gpu-telemetry.csv.gz`: each of the
+4 GPUs once a second).
+
+| Run | Length | Temp max | 4-GPU power, mean | 4-GPU power, peak | GPU energy | Mean GPU use |
+|---|---|---|---|---|---|---|
+| 11: 100 people, own prompts | 73.0 min | 82 °C | 3,623 W | 4,097 W | 4.41 kWh | 85 % |
+| 2: 126 people, then 32 at a million | 46.2 min | 82 °C | 3,188 W | 4,122 W | 2.46 kWh | 82 % |
+| 12: one person, panel, long prompts | 30.2 min | 81 °C | 3,090 W | 4,124 W | 1.56 kWh | 79 % |
+| 14: 25 people at a million, own copies | 15.3 min | 81 °C | 2,384 W | 4,124 W | 0.61 kWh | 58 % |
+| 9: 25 people at a million, shared | 14.4 min | 81 °C | 2,451 W | 4,104 W | 0.59 kWh | 62 % |
+| 5: one person, prefix cache off | 13.8 min | 79 °C | 2,218 W | 4,084 W | 0.51 kWh | 60 % |
+| 10: 100 people, shared document | 8.8 min | 77 °C | 1,623 W | 4,052 W | 0.24 kWh | 43 % |
+| 13: engine reused | 0.9 min | 78 °C | 3,533 W | 4,054 W | 0.05 kWh | 91 % |
+
+- Energy: 10.43 kWh of GPU energy across the 8 counted runs.
+- Temperature: never above 82 °C on any GPU in any run.
+- Power: each GPU peaked at about 1,070 W; the four together at about 4,120 W.
+- GPU memory: up to 270,782 MiB used of 275,040 MiB per GPU.
+- Host CPU: about 3 % busy on average in every run; the load is on the GPUs.
+
+How each figure is computed: length is the last sample time minus the first; power of the 4 GPUs is the sum of the
+four power readings of one second; energy is each GPU's power integrated over time between consecutive samples
+(trapezoid), summed over the 4 GPUs, so it covers the GPUs only, not the CPUs or cooling; GPU use is the mean of the
+utilisation column; host CPU is the mean of the CPU column of `host-telemetry.csv.gz`.
+
 ## Folders
 
 | Folder | What it holds |
