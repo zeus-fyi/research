@@ -76,11 +76,20 @@ million. The single-user runs have no such pass.
 
 Output tokens per kWh of GPU energy with every user generating at once, on the same node of 4 GPUs.
 
+![Output tokens per kWh of GPU energy: ours measured against the stock estimates](energy/tokens-per-kwh-comparison.png)
+
 | Contexts | Ours, measured | Stock MXFP4, 8-bit cache, estimate | Stock MXFP4, 16-bit cache, estimate |
 |---|---|---|---|
 | 262,144 tokens each | 1.13 M (100 people) | 0.56 M to 0.67 M (40 people) | 0.41 M to 0.47 M (20 people) |
 | About a million tokens each | 0.40 M (25 people) | 0.25 M to 0.26 M (10 people) | 0.17 M (5 people) |
 | Ours against stock | | 1.68x to 2.01x, and 1.52x to 1.58x at a million | 2.40x to 2.78x, and 2.30x to 2.33x at a million |
+
+The same comparison as energy for a million output tokens (lower is better):
+
+| Contexts | Ours, measured | Stock MXFP4, 8-bit cache, estimate | Stock MXFP4, 16-bit cache, estimate |
+|---|---|---|---|
+| 262,144 tokens each | 0.89 kWh (100 people) | 1.49 to 1.79 kWh (40 people) | 2.13 to 2.47 kWh (20 people) |
+| About a million tokens each | 2.50 kWh (25 people) | 3.79 to 3.96 kWh (10 people) | 5.77 to 5.84 kWh (5 people) |
 
 Ours is measured (runs 11 and 14). Stock is our estimate: its estimated tokens a second on this node (567 to 681
 with 40 people and 411 to 475 with 20 at 262,144 tokens; 243 to 254 with 10 and 165 to 167 with 5 at about a
@@ -93,6 +102,7 @@ node. The vendor's build is public, so anyone can run it and measure it.
 |---|---|
 | [`one-page/`](one-page/) | The results on one page: `onepager.pdf` and the same page as a picture, `onepager.png`. |
 | [`video/`](video/) | `ergo-demo-60s.mp4`: the results in 60 seconds, with the recorded 100-person and 25-person runs shown sped up. |
+| [`energy/`](energy/) | `tokens-per-kwh-comparison.png`: the chart of output tokens per kWh, ours measured against the stock estimates. |
 | [`evidence-package/`](evidence-package/) | The data behind every figure. Its own `README.md` lists each claim with the file and field that proves it. |
 
 Inside `evidence-package/`:
