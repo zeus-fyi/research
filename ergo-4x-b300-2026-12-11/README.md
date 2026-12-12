@@ -72,6 +72,21 @@ a published length (`stages`, stage `stored`, in `results/run-NN.json`); the fig
 window of that length with the most generated tokens, divided by the GPU energy of the same window. A "M" is a
 million. The single-user runs have no such pass.
 
+### Tokens per kWh against the stock estimate
+
+Output tokens per kWh of GPU energy with every user generating at once, on the same node of 4 GPUs.
+
+| Contexts | Ours, measured | Stock MXFP4, 8-bit cache, estimate | Stock MXFP4, 16-bit cache, estimate |
+|---|---|---|---|
+| 262,144 tokens each | 1.13 M (100 people) | 0.56 M to 0.67 M (40 people) | 0.41 M to 0.47 M (20 people) |
+| About a million tokens each | 0.40 M (25 people) | 0.25 M to 0.26 M (10 people) | 0.17 M (5 people) |
+| Ours against stock | | 1.68x to 2.01x, and 1.52x to 1.58x at a million | 2.40x to 2.78x, and 2.30x to 2.33x at a million |
+
+Ours is measured (runs 11 and 14). Stock is our estimate: its estimated tokens a second on this node (567 to 681
+with 40 people and 411 to 475 with 20 at 262,144 tokens; 243 to 254 with 10 and 165 to 167 with 5 at about a
+million), taken at the GPU power we measured in the same test (3,648 W and 3,467 W). No stock run was made on this
+node. The vendor's build is public, so anyone can run it and measure it.
+
 ## Folders
 
 | Folder | What it holds |
