@@ -41,18 +41,19 @@ Figures for the vendor's MXFP4 build on the same node (40 people, its tokens a s
 Read from the GPU telemetry of each run (`evidence-package/telemetry/runs/run-NN/gpu-telemetry.csv.gz`: each of the
 4 GPUs once a second).
 
-| Run | Length | Temp max | 4-GPU power, mean | 4-GPU power, peak | GPU energy | Mean GPU use |
-|---|---|---|---|---|---|---|
-| 11: 100 people, own prompts | 73.0 min | 82 °C | 3,623 W | 4,097 W | 4.41 kWh | 85 % |
-| 2: 126 people, then 32 at a million | 46.2 min | 82 °C | 3,188 W | 4,122 W | 2.46 kWh | 82 % |
-| 12: one person, panel, long prompts | 30.2 min | 81 °C | 3,090 W | 4,124 W | 1.56 kWh | 79 % |
-| 14: 25 people at a million, own copies | 15.3 min | 81 °C | 2,384 W | 4,124 W | 0.61 kWh | 58 % |
-| 9: 25 people at a million, shared | 14.4 min | 81 °C | 2,451 W | 4,104 W | 0.59 kWh | 62 % |
-| 5: one person, prefix cache off | 13.8 min | 79 °C | 2,218 W | 4,084 W | 0.51 kWh | 60 % |
-| 10: 100 people, shared document | 8.8 min | 77 °C | 1,623 W | 4,052 W | 0.24 kWh | 43 % |
-| 13: engine reused | 0.9 min | 78 °C | 3,533 W | 4,054 W | 0.05 kWh | 91 % |
+| Run | Length | Temp max | 4-GPU power, mean | 4-GPU power, peak | GPU energy | Mean GPU use | Tokens per kWh, whole run | Output tokens per kWh, everyone generating |
+|---|---|---|---|---|---|---|---|---|
+| 11: 100 people, own prompts | 73.0 min | 82 °C | 3,623 W | 4,097 W | 4.41 kWh | 85 % | 5.97 M | 1.13 M (100 people) |
+| 2: 126 people, then 32 at a million | 46.2 min | 82 °C | 3,188 W | 4,122 W | 2.46 kWh | 82 % | 3.47 M | 1.27 M (126 people) |
+| 12: one person, panel, long prompts | 30.2 min | 81 °C | 3,090 W | 4,124 W | 1.56 kWh | 79 % | 4.43 M | not measured in this run |
+| 14: 25 people at a million, own copies | 15.3 min | 81 °C | 2,384 W | 4,124 W | 0.61 kWh | 58 % | 3.45 M | 0.40 M (25 people) |
+| 9: 25 people at a million, shared | 14.4 min | 81 °C | 2,451 W | 4,104 W | 0.59 kWh | 62 % | 3.58 M | 0.49 M (25 people) |
+| 5: one person, prefix cache off | 13.8 min | 79 °C | 2,218 W | 4,084 W | 0.51 kWh | 60 % | 3.12 M | not measured in this run |
+| 10: 100 people, shared document | 8.8 min | 77 °C | 1,623 W | 4,052 W | 0.24 kWh | 43 % | 2.23 M | 1.42 M (100 people) |
+| 13: engine reused | 0.9 min | 78 °C | 3,533 W | 4,054 W | 0.05 kWh | 91 % | 4.78 M | not measured in this run |
 
 - Energy: 10.43 kWh of GPU energy across the 8 counted runs.
+- Tokens per kWh: with 100 people generating at once, 1,126,112 output tokens per kWh of GPU energy (run 11). Over that whole run, model loading included, 5,965,980 tokens processed per kWh.
 - Temperature: never above 82 °C on any GPU in any run.
 - Power: each GPU peaked at about 1,070 W; the four together at about 4,120 W.
 - GPU memory: up to 270,782 MiB used of 275,040 MiB per GPU.
@@ -62,6 +63,14 @@ How each figure is computed: length is the last sample time minus the first; pow
 four power readings of one second; energy is each GPU's power integrated over time between consecutive samples
 (trapezoid), summed over the 4 GPUs, so it covers the GPUs only, not the CPUs or cooling; GPU use is the mean of the
 utilisation column; host CPU is the mean of the CPU column of `host-telemetry.csv.gz`.
+
+Tokens per kWh use the engine's own counters in `engine-metrics.jsonl.gz` of the same run folder. Whole run: the
+prompt tokens the engine computed (`vllm:prompt_tokens_total` minus `vllm:prompt_tokens_cached_total`) plus the tokens
+it generated (`vllm:generation_tokens_total`), from the first counter reading to the last, divided by the run's GPU
+energy, which includes loading the model. Everyone generating: the pass in which every user was generating at once has
+a published length (`stages`, stage `stored`, in `results/run-NN.json`); the figure is the generated tokens in the
+window of that length with the most generated tokens, divided by the GPU energy of the same window. A "M" is a
+million. The single-user runs have no such pass.
 
 ## Folders
 
